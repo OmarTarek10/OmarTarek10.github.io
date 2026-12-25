@@ -73,6 +73,7 @@ function trace(b) {
 
 /* ---- Specialisation selector: changes colours, text, diagram and projects ---- */
 const modes = { software: "Software Engineer", embedded: "Embedded Systems", mechanical: "Mechanical Design" };
+const resumes = { software: "Omar_Tarek_Resume.pdf", embedded: "Omar_Tarek_Resume_Embedded.pdf", mechanical: "Omar_Tarek_Resume_Mechanical.pdf" };
 const pills = $(".pills"), search = $(".search"), field = $("input", search), rows = $$(".list details");
 let mode;
 const glide = () => { const b = $("[aria-pressed=true]", pills); if (b) { pills.style.setProperty("--gw", b.offsetWidth + "px"); pills.style.setProperty("--gx", b.offsetLeft + "px"); } };
@@ -87,6 +88,7 @@ function setMode(next, chosen) {
   document.title = `Omar Tarek, ${modes[mode]}`;
   $("link[rel=icon]").href = `favicon-${mode}.svg`;
   $$("button", pills).forEach(b => b.setAttribute("aria-pressed", b.dataset.mode === mode));
+  $$("[data-resume]").forEach(a => { a.href = resumes[mode]; });
   $$("[data-for]").forEach(e => e.toggleAttribute("hidden", !e.dataset.for.split(" ").includes(mode)));
   field.value = ""; openSearch(false); sift(); glide(); wire(mode);
   if (chosen) {
@@ -153,7 +155,7 @@ save.addEventListener("click", async e => {
   save.dataset.busy = "1";
   const label = $("span", save), show = p => { save.style.setProperty("--p", p); label.textContent = `Downloading ${Math.round(p * 100)}%`; };
   try {
-    const res = await fetch(save.href);
+    const file = save.href, res = await fetch(file);
     if (!res.ok) throw new Error(res.status);
     const total = +res.headers.get("content-length") || 0, reader = res.body.getReader(), parts = [];
     let got = 0, shown = 0, ended = false;
@@ -161,7 +163,7 @@ save.addEventListener("click", async e => {
     for (;;) { const { done, value } = await reader.read(); if (done) break; parts.push(value); got += value.length; }
     ended = true; await paint;
     const url = URL.createObjectURL(new Blob(parts, { type: "application/pdf" })), a = document.createElement("a");
-    a.href = url; a.download = "Omar_Tarek_Resume.pdf"; a.click(); setTimeout(() => URL.revokeObjectURL(url), 10000);
+    a.href = url; a.download = file.split("/").pop(); a.click(); setTimeout(() => URL.revokeObjectURL(url), 10000);
     label.textContent = "Resume saved";
     setTimeout(() => { save.style.setProperty("--p", 0); label.textContent = "Download resume"; delete save.dataset.busy; }, 2600);
   } catch { location.href = save.href; }
