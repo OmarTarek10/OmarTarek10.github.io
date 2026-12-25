@@ -85,6 +85,7 @@ const sift = () => {
 function setMode(next, chosen) {
   mode = next; root.dataset.mode = mode;
   document.title = `Omar Tarek, ${modes[mode]}`;
+  $("link[rel=icon]").href = `favicon-${mode}.svg`;
   $$("button", pills).forEach(b => b.setAttribute("aria-pressed", b.dataset.mode === mode));
   $$("[data-for]").forEach(e => e.toggleAttribute("hidden", !e.dataset.for.split(" ").includes(mode)));
   field.value = ""; openSearch(false); sift(); glide(); wire(mode);

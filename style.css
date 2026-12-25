@@ -35,9 +35,9 @@ section { padding: clamp(3.5rem, 7vw, 6.5rem) var(--edge); }
 .bar { position: sticky; top: 0; z-index: 10; display: grid; grid-template-columns: 1fr auto 1fr; align-items: center; gap: .75rem 1rem; padding: .8rem var(--edge); background: var(--deep); color: #fff; }
 .bar :focus-visible, .hero :focus-visible, .bring :focus-visible, footer :focus-visible { outline-color: var(--pale); }
 .mark { display: flex; align-items: center; gap: .7rem; justify-self: start; font-weight: 600; font-size: 1.1875rem; letter-spacing: -.015em; text-decoration: none; }
-.mark svg { width: 2.25rem; height: 2.25rem; fill: currentColor; transition: transform .9s var(--spring); }
-[data-mode="software"] .mark svg { transform: rotate(-360deg); }
-[data-mode="mechanical"] .mark svg { transform: rotate(360deg); }
+.logos { display: grid; flex: none; }
+.logos svg { grid-area: 1 / 1; width: 2.5rem; height: 2.5rem; fill: currentColor; opacity: 0; transform: rotate(-120deg) scale(.4); transition: transform .6s var(--spring), opacity .2s; }
+[data-mode="software"] [data-logo="software"], [data-mode="embedded"] [data-logo="embedded"], [data-mode="mechanical"] [data-logo="mechanical"] { opacity: 1; transform: none; }
 .pills { position: relative; display: flex; padding: .25rem; border-radius: 9rem; background: #ffffff1f; }
 .pills button { position: relative; padding: .5rem 1.15rem; border: 0; border-radius: 9rem; background: none; font-weight: 500; white-space: nowrap; transition: color .2s; }
 .pills button[aria-pressed="true"] { color: var(--deep); }
