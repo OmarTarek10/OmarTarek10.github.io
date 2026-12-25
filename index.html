@@ -1,113 +1,134 @@
 <!DOCTYPE html>
-<html lang="en" data-theme="light">
+<html lang="en" data-mode="software">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Omar Tarek, Software Engineer</title>
-<meta name="description" content="Omar Tarek is a software engineer in Cairo. Developer tools and pipelines at BMW Group, and a background in cars, robots and embedded systems.">
+<meta name="description" content="Omar Tarek is a software engineer in Cairo with a background in embedded systems and mechanical design. Developer tools and pipelines at BMW Group.">
 <link rel="canonical" href="https://omartarek.xyz/">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://omartarek.xyz/">
 <meta property="og:title" content="Omar Tarek, Software Engineer">
-<meta property="og:description" content="Developer tools and pipelines at BMW Group, and a background in cars, robots and embedded systems.">
+<meta property="og:description" content="Software, embedded systems and mechanical design.">
 <meta property="og:image" content="https://omartarek.xyz/media/share.png">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="theme-color" content="#ff6a13">
+<meta name="theme-color" content="#0f2747">
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@400..800&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@400..600&display=swap">
 <link rel="stylesheet" href="style.css">
+<script>{ const f = new URLSearchParams(location.search).get("focus"); if (["software", "embedded", "mechanical"].includes(f)) document.documentElement.dataset.mode = f; }</script>
 <script src="script.js" defer></script>
 </head>
 <body>
-<header class="hero">
-  <nav aria-label="Main">
-    <a class="mark" href="#" aria-label="Omar Tarek, top of page"><svg viewBox="0 0 100 100" aria-hidden="true"><g class="wheel-line"><circle cx="50" cy="50" r="41.500"/><path d="M8.500 46h83M50 46v45.500"/></g></svg></a>
-    <a class="hide" href="#work">Work</a><a class="hide" href="#projects">Projects</a>
-    <button class="toggle" type="button" role="switch" aria-checked="false" aria-label="Dark theme"><i></i></button>
-    <div class="menu">
-      <button type="button" aria-expanded="false" aria-controls="contact-menu">Contact</button>
-      <ul id="contact-menu">
-        <li><a href="mailto:otelmahdy@gmail.com">Send an email</a></li>
-        <li><button type="button" id="copy">Copy email address</button></li>
-        <li><a href="https://www.linkedin.com/in/omartarek10">LinkedIn</a></li>
-        <li><a href="https://github.com/OmarTarek10">GitHub</a></li>
-      </ul>
-    </div>
-  </nav>
-  <h1 class="name"><span class="sr">Omar Tarek</span><span aria-hidden="true"><b><svg class="wheel" viewBox="0 0 100 100"><circle cx="50" cy="50" r="50" fill="transparent"/><g class="wheel-line"><circle cx="50" cy="50" r="41.500"/><path d="M8.500 46h83M50 46v45.500"/></g></svg>mar</b> <b>Tarek</b></span></h1>
-  <div class="under">
-    <p>I’m a software engineer in Cairo. I started with cars and robots, and now build the tools, language and pipelines behind a system used by more than 25,000 people at BMW Group.</p>
-    <div class="magnet"><a class="save" href="Omar_Tarek_Resume.pdf"><span>Download resume</span></a></div>
+<header class="bar">
+  <a class="mark" href="#top"><svg viewBox="0 0 100 100" aria-hidden="true"><path fill-rule="evenodd" d="M50 2a48 48 0 1 0 0 96 48 48 0 0 0 0-96Zm0 9a39 39 0 0 1 38 30C74 35 62 33 50 33s-24 2-38 8a39 39 0 0 1 38-30ZM11.500 52C20 49 29 48 36 49c6 1 9 6 9 13v26.700A39 39 0 0 1 11.500 52ZM55 88.700V62c0-7 3-12 9-13 7-1 16 0 24.500 3A39 39 0 0 1 55 88.700Z"/></svg>Omar Tarek</a>
+  <div class="pills" role="group" aria-label="Show my work in"><span class="glide"></span><button type="button" data-mode="software" aria-pressed="true">Software</button><button type="button" data-mode="embedded" aria-pressed="false">Embedded</button><button type="button" data-mode="mechanical" aria-pressed="false">Mechanical<span class="wide">&nbsp;design</span></button></div>
+  <div class="menu">
+    <button type="button" aria-expanded="false" aria-controls="contact-menu">Contact</button>
+    <ul id="contact-menu">
+      <li><a href="mailto:otelmahdy@gmail.com">Send an email</a></li>
+      <li><button type="button" id="copy">Copy email address</button></li>
+      <li><a href="https://www.linkedin.com/in/omartarek10">LinkedIn</a></li>
+      <li><a href="https://github.com/OmarTarek10">GitHub</a></li>
+    </ul>
   </div>
 </header>
 
-<main>
-<section class="wiring">
-  <h2>What I use, wired to where I used it</h2>
-  <div class="board" id="board"><svg aria-hidden="true"></svg><ul class="tools" aria-label="Tools"></ul><ul class="jobs" aria-label="Work"></ul></div>
-  <p id="status" aria-live="polite">Pick any tool or project to trace its wires.</p>
-</section>
+<main id="top">
+<div class="hero">
+  <div>
+    <div data-for="software"><h1>I build the tools other engineers rely on</h1><p class="intro">I’m Omar, a software engineer in Cairo. I work on a production system used by more than 25,000 people at BMW Group, the language behind it, and the pipelines that ship it.</p></div>
+    <div data-for="embedded"><h1>I write software that runs inside the machine</h1><p class="intro">I’m Omar, an engineer in Cairo. I led the team behind an electric vehicle charging stack, automated motor test benches at Valeo, and have written drivers from bare metal up.</p></div>
+    <div data-for="mechanical"><h1>I design machines, then make them move</h1><p class="intro">I’m Omar, a mechatronics engineer in Cairo. I’ve designed a production line, a prosthetic hand and a mobile robot, and written the software that drives them.</p></div>
+    <div class="magnet"><a class="save" href="Omar_Tarek_Resume.pdf"><span>Download resume</span></a></div>
+  </div>
+  <div class="stage">
+    <svg data-for="software" viewBox="0 0 560 420" role="img" aria-label="A build pipeline: a change is built, tested in parallel and released">
+      <g class="rail"><path id="r1" d="M70 210H190"/><path d="M190 210C240 210 240 100 300 100H330C390 100 390 210 440 210"/><path d="M190 210H440"/><path d="M190 210C240 210 240 320 300 320H330C390 320 390 210 440 210"/><path d="M440 210H500"/></g>
+      <g><path class="flow" d="M70 210H190C240 210 240 100 300 100H330C390 100 390 210 440 210H500"/><path class="flow" d="M70 210H500"/><path class="flow" d="M70 210H190C240 210 240 320 300 320H330C390 320 390 210 440 210H500"/></g>
+      <g class="node"><circle cx="70" cy="210" r="13"/><circle cx="190" cy="210" r="13"/><circle cx="315" cy="100" r="13"/><circle cx="315" cy="210" r="13"/><circle cx="315" cy="320" r="13"/><circle cx="440" cy="210" r="13"/><circle cx="500" cy="210" r="13"/></g>
+      <g text-anchor="middle"><text x="70" y="250">Change</text><text x="190" y="250">Build</text><text class="dim" x="190" y="269">Bazel</text><text x="315" y="136">Unit tests</text><text x="315" y="246">Validation</text><text x="315" y="356">Integration</text><text x="440" y="180">Package</text><text x="500" y="250">Release</text><text class="dim" x="500" y="269">Ansible</text></g>
+    </svg>
+    <svg data-for="embedded" viewBox="0 0 560 420" role="img" aria-label="Voltage trace of a CAN bus frame that carries the letters O, M, A, R">
+      <g id="letters"></g><path class="hi"/><path class="lo"/>
+      <text x="24" y="60">My name on a CAN bus</text><text class="dim" x="24" y="80">A complete frame, with the letters O M A R as its data</text>
+      <text class="dim" x="24" y="384">Upper line: CAN high. Lower line: CAN low.</text>
+    </svg>
+    <img data-for="mechanical" src="media/line-3.webp" alt="Render of a robot carriage with its lead screw, stepper motor and suction cup" width="1200" height="675">
+  </div>
+</div>
 
 <section id="work">
-  <h2>Work</h2>
-  <article class="job">
-    <div><h3>BMW Group, via eJad</h3><p class="meta">Software Engineer<br>December 2024 to now</p></div>
-    <div class="text">
+  <h2>Experience</h2>
+  <div data-for="software">
+    <article class="job"><div><h3>BMW Group, via eJad</h3><p class="meta">Software Engineer<br>December 2024 to now</p></div><div class="text">
       <p>I own Java and Kotlin features from design to release, across the importers, exporters and transformation modules of an enterprise production system.</p>
       <p>I look after the core data model and grammar of an internal domain-specific language, built with Xtext and EMF: its validation, its serializers, and new language features.</p>
       <p>I lead development and reliability work on our CI/CD pipelines in Zuul, Ansible and Bazel, and write Python automation to keep the repositories tidy.</p>
-      <p>I also redesigned the logging of our VS Code extension, which cut clarification meetings with testers by half.</p>
-    </div>
-  </article>
-  <article class="job">
-    <div><h3>Valeo Egypt</h3><p class="meta">System Testing Intern<br>June to November 2023</p></div>
-    <div class="text"><p>I wrote a parser that turns XML test results into standard reports, replacing ones made by hand, and a graphical interface for watching and controlling test benches in real time.</p></div>
-  </article>
+      <p>I also redesigned the logging of our VS Code extension, which cut clarification meetings with testers by half.</p></div></article>
+    <article class="job"><div><h3>Valeo Egypt</h3><p class="meta">System Testing Intern<br>June to November 2023</p></div><div class="text"><p>I wrote a parser that turns XML test results into standard reports, replacing ones made by hand, and a graphical interface for watching and controlling test benches in real time.</p></div></article>
+  </div>
+  <div data-for="embedded">
+    <article class="job"><div><h3>BMW Group, via eJad</h3><p class="meta">Software Engineer<br>December 2024 to now</p></div><div class="text"><p>I build the tools that vehicle engineers use, rather than the vehicle software itself. They turn engineering data into the AUTOSAR formats that car software is configured with, and check it against the standard’s rules along the way.</p></div></article>
+    <article class="job"><div><h3>Ain Shams University</h3><p class="meta">Teaching Assistant<br>From September 2024</p></div><div class="text"><p>I run labs for Introduction to Embedded Systems, helping students write and debug C on microcontrollers.</p></div></article>
+    <article class="job"><div><h3>Valeo Egypt</h3><p class="meta">System Testing Intern<br>June to November 2023</p></div><div class="text"><p>I automated a test bench for brushless motors, writing test scenarios in CAPL with Vector CANoe that had been run by hand. I also built an interface to monitor and control the bench, and a parser that standardised its reports.</p></div></article>
+  </div>
+  <div data-for="mechanical">
+    <article class="job"><div><h3>Valeo Egypt</h3><p class="meta">System Testing Intern<br>June to November 2023</p></div><div class="text"><p>I automated a test bench for brushless motors and built the interface engineers used to watch it and take manual control during validation.</p></div></article>
+    <article class="job"><div><h3>Schneider Electric</h3><p class="meta">Intern<br>August to September 2021</p></div><div class="text"><p>I learned PLC programming and developed a sorting system for a production line.</p></div></article>
+  </div>
 </section>
 
-<section class="line">
-  <h2>We built a small factory</h2>
-  <p class="lead">A feeder pushes out a box, a conveyor carries it, and a robot picks it up and packs it. Three of us designed it, simulated it, then built it for real.</p>
+<section class="wiring">
+  <h2>What I use, wired to where I used it</h2>
+  <div class="board" id="board"><svg aria-hidden="true"></svg><ul class="tools" aria-label="Tools"></ul><ul class="jobs" aria-label="Work"></ul></div>
+  <p id="status" aria-live="polite">Select a tool or a project to trace its wires.</p>
+</section>
+
+<section data-for="mechanical">
+  <h2>A production line, from CAD to hardware</h2>
+  <p class="lead">A feeder pushes out a box, a conveyor carries it, and a robot picks it up and packs it. Three of us designed it in Inventor, simulated it in MATLAB, then built it.</p>
   <div class="demo">
     <div class="frame"><video src="media/line.mp4" poster="media/line-poster.webp" muted playsinline preload="metadata" aria-label="Simulation of the production line packing boxes"></video></div>
     <div>
       <p>Industrial machines often have a hold-to-run button: let go and everything stops. This one runs our simulation, sped up.</p>
-      <button class="hold" type="button"><svg viewBox="0 0 100 100" aria-hidden="true"><circle cx="50" cy="50" r="47" pathLength="1"/></svg><span>Hold to run</span></button>
+      <button class="hold" type="button"><svg viewBox="0 0 100 100" aria-hidden="true"><circle class="track" cx="50" cy="50" r="48"/><circle class="run" cx="50" cy="50" r="48" pathLength="1"/></svg><span>Hold to run</span></button>
     </div>
   </div>
-  <div class="strip" tabindex="0" role="group" aria-label="Renders of the production line, scroll sideways">
-    <figure><div class="pic"><img src="media/line-1.webp" alt="The full production line on a wooden table" width="1200" height="675"></div><figcaption>The whole line</figcaption></figure>
-    <figure><div class="pic"><img src="media/line-2.webp" alt="Robot carriage hanging from an aluminium frame" width="1200" height="675"></div><figcaption>Pick-and-place robot</figcaption></figure>
-    <figure><div class="pic"><img src="media/line-3.webp" alt="Close view of the carriage with its lead screw and suction cup" width="1200" height="675"></div><figcaption>Carriage and suction cup</figcaption></figure>
-    <figure><div class="pic"><img src="media/line-4.webp" alt="Red tower that feeds boxes, with a solenoid pusher" width="1200" height="675"></div><figcaption>Feeder and solenoid</figcaption></figure>
-    <figure><div class="pic"><img src="media/line-5.webp" alt="Robot seen from below, showing the belt drive" width="1200" height="675"></div><figcaption>Belt drive</figcaption></figure>
+  <div class="strip" tabindex="0" role="group" aria-label="Pictures of the production line, scroll sideways">
+    <figure><div class="pic"><img src="media/line-1.webp" alt="Render of the full production line" width="1200" height="675"></div><figcaption>The whole line</figcaption></figure>
+    <figure><div class="pic"><img src="media/line-2.webp" alt="Render of the robot carriage on its aluminium frame" width="1200" height="675"></div><figcaption>Pick-and-place robot, designed</figcaption></figure>
+    <figure><div class="pic"><img src="media/real-robot.webp" alt="Photo of the finished robot frame with its wiring" width="917" height="516"></div><figcaption>Pick-and-place robot, built</figcaption></figure>
+    <figure><div class="pic"><img src="media/line-4.webp" alt="Render of the feeder tower with its solenoid pusher" width="1200" height="675"></div><figcaption>Feeder, designed</figcaption></figure>
+    <figure><div class="pic"><img src="media/real-conveyor.webp" alt="Photo of the finished conveyor and wooden feeder" width="1200" height="675"></div><figcaption>Conveyor and feeder, built</figcaption></figure>
+    <figure><div class="pic"><img src="media/line-5.webp" alt="Render of the belt drive from below" width="1200" height="675"></div><figcaption>Belt drive</figcaption></figure>
+    <figure><div class="pic"><img src="media/real-pack.webp" alt="Photo of two laser-cut wooden packing trays" width="1084" height="610"></div><figcaption>Packing trays, built</figcaption></figure>
   </div>
 </section>
 
-<section id="projects">
-  <h2>More projects</h2>
-  <div class="tools-row">
-    <div class="pills" role="group" aria-label="Filter projects"><span class="glide"></span>
-      <button type="button" data-kind="all" aria-pressed="true">All</button><button type="button" data-kind="software" aria-pressed="false">Software</button><button type="button" data-kind="embedded" aria-pressed="false">Embedded</button><button type="button" data-kind="robotics" aria-pressed="false">Robotics</button><button type="button" data-kind="cars" aria-pressed="false">Cars</button>
-    </div>
-    <div class="search" role="search"><button type="button" aria-label="Search projects" aria-expanded="false"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.500" cy="10.500" r="6.500"/><path d="M15.500 15.500 21 21"/></svg></button><input type="text" aria-label="Search projects" placeholder="Try CAN or Python" autocomplete="off"></div>
+<section class="projects" id="projects">
+  <div class="top"><h2>Projects</h2>
+    <div class="search" role="search"><button type="button" aria-label="Search all projects" aria-expanded="false"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.500" cy="10.500" r="6.500"/><path d="M15.500 15.500 21 21"/></svg></button><input type="text" aria-label="Search all projects" placeholder="Search all projects" autocomplete="off"></div>
   </div>
-  <p class="sr" id="count" aria-live="polite"></p>
+  <p id="count" aria-live="polite"></p>
   <div class="list">
-    <details data-kind="cars embedded software" style="--c:#ff8a45"><summary><h3>Vehicle-to-grid stack</h3><span>Lets an electric car and its charger talk</span><i>2024</i></summary><div class="more"><p>My graduation project, sponsored by Siemens EDA and graded Distinct. A team of 15 built the communication stack that ISO 15118 defines, to the AUTOSAR standard, with a sniffer that shows every packet.</p><p>I led the integration of the layers and controllers, and worked on the transport layer: TCP and the socket adaptor. In C.</p><p><a href="https://github.com/OmarTarek10/V2G_GraduationProject">See it on GitHub</a></p></div></details>
-    <details data-kind="software" style="--c:#ff9cc7"><summary><h3>Appointment automation</h3><span>Bookings that look after themselves</span><i>2026</i></summary><div class="more"><p>A Python and Flask service for a small US business, connecting its CRM, Zoom and email. When a client books or moves an appointment, a signed webhook creates or updates the Zoom call, sends the client a confirmation, and emails the owner.</p><p>A background job checks for upcoming meetings every ten minutes and sends reminders. If another service is down, requests wait and try again.</p></div></details>
-    <details data-kind="cars embedded" style="--c:#7fd8e0"><summary><h3>Two controllers on a CAN bus</h3><span>Temperature monitoring that remembers its faults</span><i>2023</i></summary><div class="more"><p>One controller reads the temperature, the other supervises, and each keeps checking that the other is alive. If the link drops, a sensor fails or things overheat, a fault code is saved to EEPROM so it survives a restart.</p><p>A team project in C on the Tiva C microcontroller, running on a small time-based scheduler.</p></div></details>
-    <details data-kind="cars embedded" style="--c:#ffd42e"><summary><h3>Power window controller</h3><span>Driver, passenger and jam protection sharing one motor</span><i>2023</i></summary><div class="more"><p>Eight FreeRTOS tasks coordinate through a queue, a mutex and semaphores. The driver can lock the passenger’s switch, one-touch mode runs the window all the way, and an obstacle stops it.</p><p>A team project in C on the Tiva C microcontroller.</p></div></details>
-    <details data-kind="robotics software" style="--c:#c3adff"><summary><h3>Robot arm</h3><span>Finds the joint angles, then picks and places</span><i>2023</i></summary><div class="more"><p>ROS nodes in Python that work out where the arm’s gripper is, which joint angles reach a target point, and a smooth path between the two. Tested on a simulated arm in Gazebo.</p></div></details>
-    <details data-kind="cars software" style="--c:#ff9a8c"><summary><h3>Anti-lock braking simulation</h3><span>Keeps the wheels turning under hard braking</span><i>2024</i></summary><div class="more"><p>A MATLAB model that watches how fast the wheel is slowing and holds, releases or rebuilds brake pressure through a state machine. From 84 km/h, the simulated 1,800 kg car stops in about 38 metres. A solo project.</p></div></details>
-    <details data-kind="robotics embedded" style="--c:#9be0b4"><summary><h3>Prosthetic hand</h3><span>Moves when your muscles do</span><i>2022</i></summary><div class="more"><p>An EMG sensor picks up muscle activity and servo motors move the fingers. A strong squeeze closes the hand, a gentle one gives a thumbs up. A team project in C++ on Arduino.</p></div></details>
-    <details data-kind="robotics" style="--c:#ffb066"><summary><h3>Automated factory</h3><span>Sorts parts by colour, machines and assembles them</span><i>2023</i></summary><div class="more"><p>A virtual factory in Factory I/O, controlled by a Siemens PLC program in TIA Portal. Vision sensors send green and blue parts to different machines before robots assemble them. A team project.</p></div></details>
-    <details data-kind="embedded" style="--c:#a9c7ff"><summary><h3>Smart building network</h3><span>Doors, sprinklers and solar on one network</span><i>2023</i></summary><div class="more"><p>A connected building simulated in Cisco Packet Tracer: RFID cards open doors, motion switches on the air conditioning, and sprinklers react to fire, all monitored from one server. Built by a team of five.</p></div></details>
-    <details data-kind="software" style="--c:#9be0b4"><summary><h3>Airline reservations</h3><span>Bookings, schedules and a fleet</span><i>C++</i></summary><div class="more"><p>A simulation of an airline’s operations, in layers, using the Factory, Strategy and Observer patterns.</p></div></details>
-    <details data-kind="embedded" style="--c:#c3adff"><summary><h3>Door lock</h3><span>Two microcontrollers guarding one password</span><i>2023</i></summary><div class="more"><p>One ATmega16 handles the user, the other the lock. They talk over UART and keep the password in EEPROM.</p><p><a href="https://github.com/OmarTarek10/DoorLockerSystem_Atmega16">See it on GitHub</a></p></div></details>
-    <p id="none" hidden>Nothing matches. Try another word, or switch back to All.</p>
+    <details data-kind="software"><summary><h3>Appointment automation</h3><span>Bookings that look after themselves</span><i>2026</i></summary><div class="more"><div><p>A Python and Flask service for a small US business, connecting its CRM, Zoom and email. When a client books or moves an appointment, a signed webhook creates or updates the Zoom call, sends the client a confirmation, and emails the owner.</p><p>A background job checks for upcoming meetings every ten minutes and sends reminders. If another service is down, requests wait and try again.</p></div></div></details>
+    <details data-kind="embedded software"><summary><h3>Vehicle-to-grid stack</h3><span>Lets an electric car and its charger talk to each other</span><i>2024</i></summary><div class="more"><div><p>My graduation project, sponsored by Siemens EDA and graded Distinct. A team of 15 built the communication stack that ISO 15118 defines, to the AUTOSAR standard, with a sniffer that shows every packet.</p><p>I was team leader. I worked on the transport layer (TCP and the socket adaptor), brought the Trampoline real-time operating system to our STM32 boards, and helped integrate the layers and controllers. In C.</p><p><a href="https://github.com/OmarTarek10/V2G_GraduationProject">See it on GitHub</a></p></div></div></details>
+    <details data-kind="embedded"><summary><h3>Motor monitor on a CAN bus</h3><span>Two controllers that watch a motor and remember its faults</span><i>2023</i></summary><div class="more"><div><p>One controller reads the temperature, the other supervises, and each keeps checking that the other is alive. If the link drops, a sensor fails or the motor overheats, a fault code is saved to EEPROM so it survives a restart.</p><p>A team project in C on the Tiva C microcontroller, running on a small time-based scheduler.</p></div></div></details>
+    <details data-kind="embedded"><summary><h3>Power window controller</h3><span>Driver, passenger and jam protection sharing one motor</span><i>2023</i></summary><div class="more"><div><p>Eight FreeRTOS tasks coordinate through a queue, a mutex and semaphores. The driver can lock the passenger’s switch, one-touch mode runs the window all the way, and an obstacle stops it.</p><p>A team project in C on the Tiva C microcontroller.</p></div></div></details>
+    <details data-kind="mechanical embedded"><summary><h3>Prosthetic hand</h3><span>Moves when your muscles do</span><i>2022</i></summary><div class="more"><div><p>An EMG sensor picks up muscle activity and servo motors move the fingers. A strong squeeze closes the hand, a gentle one gives a thumbs up.</p><p>Each finger is a jointed assembly designed in Inventor, around a palm that holds the motors. A team project, programmed in C++ on Arduino.</p></div><div class="pic"><img src="media/finger.webp" alt="CAD model of one jointed finger" width="512" height="512"></div></div></details>
+    <details data-kind="mechanical"><summary><h3>Mobile feeding robot</h3><span>Finds its way, then serves meals on schedule</span><i>2023</i></summary><div class="more"><div><p>A wheeled robot that steers with proximity sensors and a camera, corrects its own heading, and dispenses food at set meal times from a touchscreen.</p><p>Designed in Inventor, with a Raspberry Pi running the control logic and a Qt interface for the meal schedule. A team project.</p></div></div></details>
+    <details data-kind="mechanical software"><summary><h3>Robot arm</h3><span>Finds the joint angles, then picks and places</span><i>2023</i></summary><div class="more"><div><p>ROS nodes in Python that work out where the arm’s gripper is, which joint angles reach a target point, and a smooth path between the two. A team project, tested on a simulated arm in Gazebo.</p></div></div></details>
+    <details data-kind="mechanical"><summary><h3>Anti-lock braking simulation</h3><span>Keeps the wheels turning under hard braking</span><i>2024</i></summary><div class="more"><div><p>A MATLAB model that watches how fast the wheel is slowing and holds, releases or rebuilds brake pressure through a state machine. From 84 km/h, the simulated 1,800 kg car stops in about 38 metres. A solo project.</p></div></div></details>
+    <details data-kind="mechanical embedded"><summary><h3>Automated factory</h3><span>Sorts parts by colour, machines and assembles them</span><i>2023</i></summary><div class="more"><div><p>A virtual factory in Factory I/O, controlled by a Siemens PLC program in TIA Portal. Vision sensors send green and blue parts to different machines before robots assemble them. A team project.</p></div></div></details>
+    <details data-kind="software"><summary><h3>Production line app</h3><span>Watches and controls a real production line</span><i>2022</i></summary><div class="more"><div><p>A C++ and Qt desktop app that shows the state of every sensor and lets the operator take control. It talks to two microcontrollers that run a line three of us designed and built. Switch to Mechanical design to see it move.</p></div></div></details>
+    <details data-kind="software"><summary><h3>Airline reservations</h3><span>Bookings, schedules and a fleet</span><i>C++</i></summary><div class="more"><div><p>A simulation of an airline’s operations, in layers, using the Factory, Strategy and Observer patterns.</p></div></div></details>
+    <details data-kind="embedded"><summary><h3>Door lock</h3><span>Two microcontrollers guarding one password</span><i>2023</i></summary><div class="more"><div><p>One ATmega handles the user, the other the lock. They talk over UART and keep the password in EEPROM.</p><p><a href="https://github.com/OmarTarek10/DoorLockerSystem_Atmega16">See it on GitHub</a></p></div></div></details>
+    <details data-kind="embedded"><summary><h3>Calculator, stopwatch and timer</h3><span>Three modes that keep running side by side</span><i>2022</i></summary><div class="more"><div><p>The stopwatch and timer keep counting while you use the calculator, and the buzzer sounds whichever screen you’re on. I wrote the hardware timer driver for our team, in C on the Tiva C microcontroller.</p></div></div></details>
+    <details data-kind="embedded"><summary><h3>Smart building network</h3><span>Doors, sprinklers and solar on one network</span><i>2023</i></summary><div class="more"><div><p>A connected building simulated in Cisco Packet Tracer: RFID cards open doors, motion switches on the air conditioning, and sprinklers react to fire, all monitored from one server. Built by a team of five.</p></div></div></details>
+    <p id="none" hidden>No project matches that. Try a tool, such as Qt or CAN.</p>
   </div>
 </section>
 
@@ -122,15 +143,18 @@
 
 <section class="basics">
   <h2>Education</h2>
-  <div><h3>B.Sc. in Mechatronics Engineering</h3><p>Ain Shams University, 2024. Excellent with Honours, GPA 3.61, ranked third in Autotronics.</p><p>I also use TypeScript, JavaScript, Xtend, MATLAB, PostgreSQL, MySQL, Spring, Docker, Maven, JUnit, Git and Linux.</p></div>
+  <div><h3>B.Sc. in Mechatronics Engineering</h3><p>Ain Shams University, 2024. Excellent with Honours, GPA 3.61, ranked third in Autotronics.</p>
+    <p data-for="software">I also use TypeScript, JavaScript, Xtend, PostgreSQL, MySQL, Spring, Docker, Maven, JUnit, Git and Linux.</p>
+    <p data-for="embedded">I also use SPI, I2C, MATLAB and Simulink, IAR, Keil and STM32CubeIDE. Trained in embedded systems (2021) and AUTOSAR configuration (2023).</p>
+    <p data-for="mechanical">I also use SolidWorks, Simulink and Proteus.</p></div>
 </section>
 </main>
 
 <footer id="contact">
-  <h2>Let’s build something</h2>
+  <h2>Get in touch</h2>
   <a class="mail" href="mailto:otelmahdy@gmail.com">otelmahdy@gmail.com</a>
   <div class="foot">
-    <button class="like" type="button" aria-pressed="false"><svg viewBox="0 0 100 92" aria-hidden="true"><defs><clipPath id="h"><path d="M50 88C18 64 5 47 5 28 5 14 15 5 28 5c9 0 17 5 22 13C55 10 63 5 72 5c13 0 23 9 23 23 0 19-13 36-45 60Z"/></clipPath></defs><g clip-path="url(#h)"><g class="liquid"><path class="wave" d="M0 8Q12.500 0 25 8T50 8T75 8T100 8T125 8T150 8T175 8T200 8V130H0Z"/></g></g><path class="shell" d="M50 88C18 64 5 47 5 28 5 14 15 5 28 5c9 0 17 5 22 13C55 10 63 5 72 5c13 0 23 9 23 23 0 19-13 36-45 60Z"/></svg><span>Enjoyed the drive?</span></button>
+    <button class="like" type="button" aria-pressed="false"><svg viewBox="0 0 100 92" aria-hidden="true"><defs><clipPath id="h"><path d="M50 88C18 64 5 47 5 28 5 14 15 5 28 5c9 0 17 5 22 13C55 10 63 5 72 5c13 0 23 9 23 23 0 19-13 36-45 60Z"/></clipPath></defs><g clip-path="url(#h)"><g class="liquid"><path class="wave" d="M0 8Q12.500 0 25 8T50 8T75 8T100 8T125 8T150 8T175 8T200 8V130H0Z"/></g></g><path class="shell" d="M50 88C18 64 5 47 5 28 5 14 15 5 28 5c9 0 17 5 22 13C55 10 63 5 72 5c13 0 23 9 23 23 0 19-13 36-45 60Z"/></svg><span>Like this site?</span></button>
     <nav aria-label="Elsewhere"><a href="https://www.linkedin.com/in/omartarek10">LinkedIn</a><a href="https://github.com/OmarTarek10">GitHub</a><a href="Omar_Tarek_Resume.pdf">Resume</a></nav>
   </div>
 </footer>
