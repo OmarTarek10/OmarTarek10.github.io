@@ -172,6 +172,17 @@ footer { background: var(--tint); padding: clamp(3.5rem, 7vw, 6rem) var(--edge) 
 .like.moving .wave { animation-play-state: running; }
 @keyframes wave { to { transform: translateX(-100px); } }
 
+/* Message button, bottom right */
+.chat { position: fixed; z-index: 9; right: max(1.25rem, env(safe-area-inset-right)); bottom: max(1.25rem, env(safe-area-inset-bottom)); }
+.chat > button { display: flex; align-items: center; gap: .6rem; padding: .8rem 1.35rem .8rem 1.15rem; border: 0; background: var(--accent); color: #fff; font-weight: 600; box-shadow: 0 0 0 2px #fff, 0 .5rem 1.5rem #0b162447; }
+.chat > button:hover, .chat.open > button { background: var(--deep); color: #fff; }
+.chat svg { flex: none; width: 1.4rem; height: 1.4rem; fill: currentColor; }
+.chat ul { top: auto; bottom: calc(100% + .8rem); width: 14rem; transform-origin: calc(100% - 4rem) calc(100% + .8rem); }
+.chat li > a { display: flex; align-items: center; gap: .75rem; padding-block: .7rem; font-weight: 500; }
+.chat .wa svg { fill: #1da851; } .chat .tg svg { fill: #229ed9; }
+.chat .num { margin-top: .3rem; padding: .6rem .8rem .4rem; border-top: 1px solid var(--line); color: var(--soft); user-select: all; }
+footer { padding-bottom: 6.5rem; }
+
 @media (max-width: 860px) {
   :root { scroll-padding-top: 9rem; }
   .bar { grid-template-columns: 1fr auto; }
@@ -187,6 +198,9 @@ footer { background: var(--tint); padding: clamp(3.5rem, 7vw, 6rem) var(--edge) 
 }
 @media (max-width: 480px) {
   .wide { display: none; }
+  .chat > button { padding: 1rem; }
+  .chat > button span { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+  .chat ul { transform-origin: calc(100% - 1.7rem) calc(100% + .8rem); }
   .pills button { font-size: clamp(.9375rem, 4.2vw, 1.0625rem); }
 }
 @media (prefers-reduced-motion: reduce) {

@@ -126,13 +126,14 @@ document.fonts.ready.then(() => { glide(); route(); });
   });
 }
 
-/* ---- Contact menu ---- */
-const menu = $(".menu"), menuBtn = $("button", menu);
-const openMenu = on => { menu.classList.toggle("open", on); menuBtn.setAttribute("aria-expanded", on); };
-menuBtn.onclick = () => openMenu(!menu.classList.contains("open"));
-document.addEventListener("pointerdown", e => { if (!menu.contains(e.target)) openMenu(false); });
-menu.addEventListener("keydown", e => { if (e.key === "Escape") { openMenu(false); menuBtn.focus(); } });
-menu.addEventListener("focusout", e => { if (e.relatedTarget && !menu.contains(e.relatedTarget)) openMenu(false); });
+/* ---- Contact menu at the top, and the message button at the bottom right ---- */
+$$(".menu").forEach(menu => {
+  const btn = $("button", menu), open = on => { menu.classList.toggle("open", on); btn.setAttribute("aria-expanded", on); };
+  btn.onclick = () => open(!menu.classList.contains("open"));
+  document.addEventListener("pointerdown", e => { if (!menu.contains(e.target)) open(false); });
+  menu.addEventListener("keydown", e => { if (e.key === "Escape") { open(false); btn.focus(); } });
+  menu.addEventListener("focusout", e => { if (e.relatedTarget && !menu.contains(e.relatedTarget)) open(false); });
+});
 $("#copy").onclick = async e => {
   const b = e.currentTarget;
   try { await navigator.clipboard.writeText("otelmahdy@gmail.com"); b.textContent = "Copied"; } catch { b.textContent = "otelmahdy@gmail.com"; }
